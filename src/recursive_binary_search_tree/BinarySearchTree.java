@@ -2,7 +2,7 @@ package recursive_binary_search_tree;
 
 public class BinarySearchTree {
 
-    private Node root;
+    Node root;
 
 
     class Node {
@@ -13,6 +13,61 @@ public class BinarySearchTree {
         Node(int value) {
             this.value = value;
         }
+    }
+
+    public int minValue(Node curNode) {
+        if (curNode.left != null) {
+            return minValue(curNode.left);
+        } else {
+            return curNode.value;
+        }
+    }
+
+    private Node deleteNode(Node curNode, int value) {
+        if (curNode == null) {
+            return null;
+        }
+        if (value < curNode.value) {
+            curNode.left = deleteNode(curNode.left, value);
+        } else if (value > curNode.value) {
+            curNode.right = deleteNode(curNode.right, value);
+        } else {
+            if (curNode.left == null && curNode.right == null) {
+                return null;
+            } else if (curNode.left == null) {
+                return curNode.right;
+            } else if (curNode.right == null) {
+                return curNode.left;
+            } else {
+                int subTreeMin = minValue(curNode.right);
+                curNode.value = subTreeMin;
+                curNode.right = deleteNode(curNode.right, subTreeMin);
+            }
+        }
+        return curNode;
+    }
+
+    public void deleteNode(int value) {
+        deleteNode(root, value);
+    }
+
+    private Node rInsert(Node curNode, int value) {
+        if (curNode == null) {
+            return new Node(value);
+        }
+        if (value < curNode.value) {
+            curNode.left = rInsert(curNode.left, value);
+        } else if (value > curNode.value) {
+            curNode.right = rInsert(curNode.right, value);
+        }
+        return curNode;
+    }
+
+    public void rInsert(int value) {
+        if (root == null) {
+            root = new Node(value);
+        }
+        rInsert(root, value);
     }
 
     public boolean rContains(int value) {
